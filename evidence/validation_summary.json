@@ -1,0 +1,94 @@
+{
+  "scope": "Generated-data research evidence only; manuscript and raw reports excluded.",
+  "simulation": {
+    "runs": 1300,
+    "configurations": 65,
+    "seeds_per_configuration": 20,
+    "artifact_tests_passed": 14,
+    "numeric_verification": "All 1300 runs reproduced; measured CPU timings excluded."
+  },
+  "integrity": {
+    "tool": "AEGIS Integrity",
+    "version": "3.3.2",
+    "source_commit": "dc2d2f6ab5b2db0d9adeeb4d994c3d290007a059",
+    "source_tests_passed": 284,
+    "completed_utc": "2026-11-04T02:50:17.295086+00:00",
+    "overall_risk": "LOW",
+    "citation_verification": {
+      "total_references": 18,
+      "references_with_identifier": 18,
+      "references_verified": 18,
+      "verification_coverage": 1.0,
+      "verdict_counts": {
+        "VALID": 18
+      },
+      "flagged_count": 0,
+      "citation_integrity_score": 1.0,
+      "assessment": "ASSESSED",
+      "risk_level": "LOW"
+    },
+    "detector_status": {
+      "ngram": {
+        "status": "unavailable",
+        "reason": "no comparison corpus loaded"
+      },
+      "semantic": {
+        "status": "unavailable",
+        "reason": "no comparison corpus loaded"
+      },
+      "ai_content": {
+        "status": "completed",
+        "reason": null
+      },
+      "citation": {
+        "status": "completed",
+        "reason": null
+      },
+      "stylometric": {
+        "status": "completed",
+        "reason": null
+      },
+      "self_plagiarism": {
+        "status": "unavailable",
+        "reason": "no prior works loaded"
+      },
+      "ieee_plagiarism": {
+        "status": "completed",
+        "reason": "no comparison corpus loaded: only self-reuse and illustration-credit checks were meaningful"
+      },
+      "watermark": {
+        "status": "disabled",
+        "reason": null
+      },
+      "citation_network": {
+        "status": "completed",
+        "reason": null
+      },
+      "coherence": {
+        "status": "completed",
+        "reason": null
+      },
+      "venue_verification": {
+        "status": "completed",
+        "reason": null
+      },
+      "math_check": {
+        "status": "completed",
+        "reason": null
+      },
+      "grammar_check": {
+        "status": "completed",
+        "reason": null
+      },
+      "guideline_compliance": {
+        "status": "completed",
+        "reason": null
+      }
+    },
+    "limitations": [
+      "AI-writing signals cannot prove authorship.",
+      "Plagiarism matching is inconclusive without an independent corpus.",
+      "No formal DP, cryptographic secure aggregation, clinical validation, or production networking is established."
+    ]
+  }
+}

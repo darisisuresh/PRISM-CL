@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this private research artifact only with the owner's permission."
+title: "PRISM-CL: Synthetic Federated Learning Reproducibility Evidence"
+type: software
+authors:
+  - family-names: Darisi
+    given-names: Suresh kumar
+repository-code: "https://github.com/darisisuresh/PRISM-CL"
+abstract: "Generated-data experiments on poisoning, screening, compression, availability, and resource budgets."
