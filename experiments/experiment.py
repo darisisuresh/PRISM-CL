@@ -4,6 +4,7 @@ from dataclasses import dataclass,asdict
 from functools import lru_cache
 import numpy as np
 import csv,json,time,hashlib,platform,sys
+from scipy.stats import t as student_t
 ROOT=Path(__file__).resolve().parent
 @dataclass(frozen=True)
 class Config:
@@ -26,6 +27,7 @@ METHODS={
  'Clip-only':(True,False,False,1,False),
  'Screen-only':(False,False,True,1,False),
  'Quant-only':(False,True,False,1,False),
+ 'DynamicQuant-only':(False,True,False,1,False),
  'Quorum-only':(False,False,False,4,False),
  'No-clip':(False,True,True,4,False),
  'No-screen':(True,True,False,4,False),
@@ -38,6 +40,18 @@ def prepare(v,clipping,quant):
  if clipping:v=clip(v)
  if quant:v=np.rint(np.clip(v,-.2,.2)/.2*32767)/32767*.2
  return v
+def dynamic_quantize(v):
+ # One float64 scale per vector; no L2 clipping or fixed-range saturation.
+ scale=float(np.max(np.abs(v)))
+ if scale==0:return np.zeros_like(v)
+ return np.rint(v/scale*32767)/32767*scale
+
+def detection_metrics(tp,fp,fn,tn):
+ return dict(precision=tp/(tp+fp) if tp+fp else float('nan'),
+  recall=tp/(tp+fn) if tp+fn else float('nan'),
+  fpr=fp/(fp+tn) if fp+tn else float('nan'),
+  fnr=fn/(tp+fn) if tp+fn else float('nan'))
+
 def screen(vectors,enabled=True,legacy=False):
  """Indices retained. v2 never restores a rejected vector."""
  n=len(vectors)
@@ -92,7 +106,7 @@ def run(c):
  # Full per-round/per-site draws maintain pairing across all algorithms.
  outage=rng.random((c.max_attempts,8));links=rng.random((c.max_attempts,8))
  burst=rng.random(c.max_attempts)
- w=np.zeros(c.dim);attempts=commits=totalbytes=0;seconds=0.
+ w=np.zeros(c.dim);attempts=commits=totalbytes=accepted_updates=0;seconds=0.
  received_bad=received_good=reject_bad=reject_good=committed_bad=0
  for t in range(c.max_attempts):
   if c.budget=='rounds' and attempts>=c.limit:break
@@ -102,7 +116,7 @@ def run(c):
   if stress:active=outage[t]>=.25
   if c.scenario=='correlated' and burst[t]<.25:active[:4]=False
   bw=(.14 if stress else 1.8)*(.7+.6*links[t])
-  size=c.dim*(2 if quant else 8);latency=.09+size*8/(bw*1e6)
+  size=c.dim*(2 if quant else 8)+(8 if c.method=='DynamicQuant-only' else 0);latency=.09+size*8/(bw*1e6)
   if stress:latency=latency+np.where(bw<.12,.12,0)
   cost=int(active.sum())*(size+64)
   # Parallel local computation/upload; fixed 10 ms local compute is a model input.
@@ -124,7 +138,7 @@ def run(c):
     elif c.attack=='backdoor':
      x,y=sites[h];x=x.copy();y=y.copy();n=int(.3*len(y));x[:n,:2]=5.;y[:n]=1
      delta=4*local_delta(w,x,y)
-   updates.append(prepare(delta,clipping,quant))
+   updates.append(dynamic_quantize(delta) if c.method=='DynamicQuant-only' else prepare(delta,clipping,quant))
   if do_attack and c.attack=='adaptive' and any(h in (0,1) for h in ids):
    # Omniscient same-round update attacker. No holdout labels are used.
    good=[updates[j] for j,h in enumerate(ids) if h not in (0,1)]
@@ -148,9 +162,15 @@ def run(c):
   reject_bad+=int((bad & rejected).sum());reject_good+=int((~bad & rejected).sum())
   if len(keep)<q or (screening and not legacy and len(updates)<4):continue
   w+=np.mean(np.array(updates)[keep],axis=0);commits+=1
-  committed_bad+=int(bad[keep].sum())
+  committed_bad+=int(bad[keep].sum());accepted_updates+=len(keep)
  out={**asdict(c),**metrics(yv,sigmoid(xv@w))}
  group=[metrics(y,sigmoid(x@w)) for x,y in testsites]
+ for site,values in enumerate(group):
+  for key,value in values.items():out[f'site{site}_{key}']=value
+ pooled=metrics(np.concatenate([y for x,y in testsites]),sigmoid(np.concatenate([x for x,y in testsites])@w))
+ out.update({'pooled_'+key:value for key,value in pooled.items()})
+ out.update(detection_metrics(reject_bad,reject_good,received_bad-reject_bad,received_good-reject_good))
+ out.update(accepted_updates=accepted_updates,updates_per_commit=accepted_updates/commits if commits else float('nan'),actual_quorum=q)
  aucs=[z['auroc'] for z in group];sens=[z['sensitivity'] for z in group]
  trigger=xv[yv==0].copy();trigger[:,:2]=5
  out.update(attempts=attempts,commits=commits,bytes_sent=totalbytes,modeled_seconds=seconds,
@@ -169,7 +189,7 @@ def matrix():
   for seed in range(20):jobs.append((suite,Config(seed=seed,**kwargs)))
  for scenario in ['nominal','poison','combined']:
   for method in ['FedAvg','ClippedMean','PRISM-v1','PRISM-v2']:add('core',method=method,scenario=scenario)
- for method in ['Clip-only','Screen-only','Quant-only','Quorum-only','No-clip','No-screen','No-quant','No-quorum']:
+ for method in ['Clip-only','Screen-only','Quant-only','DynamicQuant-only','Quorum-only','No-clip','No-screen','No-quant','No-quorum']:
   add('ablation',method=method)
  for method in ['FedAvg','ClippedMean','PRISM-v2']:add('clean-control',method=method,attack='none')
  for attack in ['signflip','replacement','adaptive','backdoor']:
@@ -187,7 +207,7 @@ def main():
  for i,(suite,c) in enumerate(jobs):
   rows.append({'suite':suite,**run(c)})
   if (i+1)%100==0:print(f'{i+1}/{len(jobs)} {time.perf_counter()-start:.1f}s',flush=True)
- with (ROOT/'results_v2.csv').open('w',newline='') as f:
+ with (ROOT/'results_v4.csv').open('w',newline='') as f:
   wr=csv.DictWriter(f,fieldnames=list(rows[0]));wr.writeheader();wr.writerows(rows)
  groups={}
  for r in rows:
@@ -196,13 +216,31 @@ def main():
  summary=[]
  for key,rr in groups.items():
   v=dict(key);v['n']=len(rr)
-  for k in ['auroc','auprc','logloss','brier','ece','sensitivity','specificity','commits','attempts','bytes_sent','modeled_seconds','completion','attack_detection','honest_rejection','site_auroc_min','site_auroc_gap','site_sensitivity_gap','trigger_asr','cpu_seconds']:
+  for k in ['auroc','auprc','logloss','brier','ece','sensitivity','specificity','commits','attempts','bytes_sent','modeled_seconds','completion','attack_detection','honest_rejection','site_auroc_min','site_auroc_gap','site_sensitivity_gap','trigger_asr','cpu_seconds','precision','recall','fpr','fnr','accepted_updates','updates_per_commit','pooled_auroc','pooled_auprc','pooled_brier']:
    vals=np.array([r[k] for r in rr]);valid=vals[np.isfinite(vals)]
    v[k+'_mean']=float(valid.mean()) if len(valid) else None
    v[k+'_sd']=float(valid.std(ddof=1)) if len(valid)>1 else None
+   v[k+'_n']=len(valid)
+   if len(valid)>1:
+    half=float(student_t.ppf(.975,len(valid)-1)*valid.std(ddof=1)/np.sqrt(len(valid)))
+    v[k+'_ci95']=[float(valid.mean()-half),float(valid.mean()+half)]
+    if k in ['completion','attack_detection','honest_rejection','precision','recall','fpr','fnr']:
+     rngci=np.random.default_rng(20261104)
+     boot=rngci.choice(valid,size=(10000,len(valid)),replace=True).mean(axis=1)
+     v[k+'_ci95']=[float(x) for x in np.quantile(boot,[.025,.975])]
+   else:v[k+'_ci95']=None
   v['target_successes']=sum(r['budget_reached'] for r in rr)
   summary.append(v)
- (ROOT/'summary_v2.json').write_text(json.dumps(summary,indent=2,allow_nan=False))
- (ROOT/'environment.json').write_text(json.dumps({'python':sys.version,'numpy':np.__version__,'platform':platform.platform(),'runs':len(rows),'seed_range':[0,19],'elapsed_seconds':time.perf_counter()-start,'note':'CPU runtime measured locally; communication/time are analytical emulation.'},indent=2))
+ site_rows=[]
+ for row in rows:
+  for site in range(8):
+   item={k:row[k] for k in ['suite','seed','method','scenario','attack','quorum','heterogeneity','dim','budget','limit']}
+   item['site']=site
+   for metric in ['auroc','auprc','logloss','brier','ece','sensitivity','specificity']:item[metric]=row[f'site{site}_{metric}']
+   site_rows.append(item)
+ with (ROOT/'site_metrics_v4.csv').open('w',newline='') as f:
+  wr=csv.DictWriter(f,fieldnames=list(site_rows[0]));wr.writeheader();wr.writerows(site_rows)
+ (ROOT/'summary_v4.json').write_text(json.dumps(summary,indent=2,allow_nan=False))
+ (ROOT/'environment_v4.json').write_text(json.dumps({'python':sys.version,'numpy':np.__version__,'platform':platform.platform(),'runs':len(rows),'seed_range':[0,19],'elapsed_seconds':time.perf_counter()-start,'note':'CPU runtime measured locally; communication/time are analytical emulation.'},indent=2))
  print('Complete',len(rows),time.perf_counter()-start,flush=True)
 if __name__=='__main__':main()

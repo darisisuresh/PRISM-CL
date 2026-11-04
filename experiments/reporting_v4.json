@@ -1,0 +1,1779 @@
+{
+  "tables": {
+    "II": {
+      "headers": [
+        "Run",
+        "AUROC",
+        "AUPRC",
+        "Brier",
+        "Rounds"
+      ],
+      "rows": [
+        [
+          "N/FA",
+          "0.844\u00b10.007",
+          "0.842",
+          "0.164",
+          "25.00"
+        ],
+        [
+          "N/CM",
+          "0.844\u00b10.007",
+          "0.842",
+          "0.164",
+          "25.00"
+        ],
+        [
+          "N/PS",
+          "0.843\u00b10.007",
+          "0.842",
+          "0.164",
+          "25.00"
+        ],
+        [
+          "P/FA",
+          "0.489\u00b10.092",
+          "0.496",
+          "0.466",
+          "25.00"
+        ],
+        [
+          "P/CM",
+          "0.818\u00b10.008",
+          "0.816",
+          "0.177",
+          "25.00"
+        ],
+        [
+          "P/PS",
+          "0.843\u00b10.007",
+          "0.841",
+          "0.164",
+          "25.00"
+        ],
+        [
+          "C/FA",
+          "0.489\u00b10.097",
+          "0.497",
+          "0.465",
+          "24.90"
+        ],
+        [
+          "C/CM",
+          "0.813\u00b10.015",
+          "0.810",
+          "0.179",
+          "24.90"
+        ],
+        [
+          "C/PS",
+          "0.841\u00b10.007",
+          "0.840",
+          "0.177",
+          "10.05"
+        ]
+      ]
+    },
+    "III": {
+      "headers": [
+        "Budget",
+        "Alg.",
+        "AUROC",
+        "Rounds",
+        "Time*"
+      ],
+      "rows": [
+        [
+          "10 commits",
+          "FA",
+          "0.490",
+          "10.00",
+          "1.78"
+        ],
+        [
+          "10 commits",
+          "CM",
+          "0.804",
+          "10.00",
+          "1.78"
+        ],
+        [
+          "10 commits",
+          "PS",
+          "0.841",
+          "10.00",
+          "4.23"
+        ],
+        [
+          "13,248 B",
+          "FA",
+          "0.496",
+          "13.40",
+          "2.39"
+        ],
+        [
+          "13,248 B",
+          "CM",
+          "0.814",
+          "13.40",
+          "2.39"
+        ],
+        [
+          "13,248 B",
+          "PS",
+          "0.841",
+          "9.75",
+          "4.34"
+        ],
+        [
+          "4.75 s*",
+          "FA",
+          "0.487",
+          "26.15",
+          "4.63"
+        ],
+        [
+          "4.75 s*",
+          "CM",
+          "0.812",
+          "26.15",
+          "4.63"
+        ],
+        [
+          "4.75 s*",
+          "PS",
+          "0.841",
+          "10.55",
+          "4.61"
+        ]
+      ]
+    },
+    "IV": {
+      "headers": [
+        "Policy",
+        "AUROC",
+        "Rounds",
+        "kB"
+      ],
+      "rows": [
+        [
+          "Clip only",
+          "0.813",
+          "24.90",
+          "23.96"
+        ],
+        [
+          "Screen only",
+          "0.828",
+          "18.20",
+          "23.96"
+        ],
+        [
+          "Fixed Q",
+          "0.688",
+          "24.90",
+          "13.18"
+        ],
+        [
+          "Dynamic Q",
+          "0.489",
+          "24.90",
+          "14.38"
+        ],
+        [
+          "Quorum only",
+          "0.488",
+          "18.20",
+          "23.96"
+        ],
+        [
+          "No clip",
+          "0.839",
+          "9.65",
+          "13.18"
+        ],
+        [
+          "No screen",
+          "0.812",
+          "18.20",
+          "13.18"
+        ],
+        [
+          "No quant",
+          "0.841",
+          "10.05",
+          "23.96"
+        ],
+        [
+          "No post-q",
+          "0.842",
+          "18.20",
+          "13.18"
+        ],
+        [
+          "Full PS",
+          "0.841",
+          "10.05",
+          "13.18"
+        ]
+      ]
+    },
+    "V": {
+      "headers": [
+        "Attack",
+        "FA",
+        "CM",
+        "PS",
+        "PS recall"
+      ],
+      "rows": [
+        [
+          "Sign flip",
+          "0.338",
+          "0.792",
+          "0.841",
+          "76.9%"
+        ],
+        [
+          "Replace",
+          "0.522",
+          "0.795",
+          "0.842",
+          "74.6%"
+        ],
+        [
+          "Adaptive",
+          "0.841",
+          "0.841",
+          "0.842",
+          "0.3%"
+        ],
+        [
+          "Backdoor",
+          "0.823",
+          "0.825",
+          "0.842",
+          "74.5%"
+        ]
+      ]
+    },
+    "VI": {
+      "headers": [
+        "Attack",
+        "Prec.",
+        "Recall",
+        "FPR",
+        "FNR"
+      ],
+      "rows": [
+        [
+          "Fixed",
+          "84.39",
+          "73.93",
+          "4.76",
+          "26.07"
+        ],
+        [
+          "Sign flip",
+          "88.18",
+          "76.88",
+          "3.59",
+          "23.12"
+        ],
+        [
+          "Replace",
+          "85.79",
+          "74.64",
+          "4.23",
+          "25.36"
+        ],
+        [
+          "Adaptive",
+          "0.95",
+          "0.35",
+          "10.86",
+          "99.65"
+        ],
+        [
+          "Backdoor",
+          "86.07",
+          "74.47",
+          "4.07",
+          "25.53"
+        ]
+      ]
+    }
+  },
+  "backdoor_changes": [
+    {
+      "method": "FedAvg",
+      "change_pp_mean": 36.928883680654906,
+      "ci95": [
+        18.635449989077454,
+        55.222317372232354
+      ]
+    },
+    {
+      "method": "ClippedMean",
+      "change_pp_mean": 35.06690595898661,
+      "ci95": [
+        18.026730666566667,
+        52.107081251406555
+      ]
+    },
+    {
+      "method": "PRISM-v2",
+      "change_pp_mean": 0.325173910765174,
+      "ci95": [
+        -1.772362375544792,
+        2.4227101970751397
+      ]
+    }
+  ],
+  "intervals": [
+    {
+      "suite": "core",
+      "method": "FedAvg",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "rounds",
+      "limit": 25,
+      "n": 20,
+      "auroc_mean": 0.48873044880325234,
+      "auroc_sd": 0.09725739687844394,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.44321258593324087,
+        0.5342483116732638
+      ],
+      "auprc_mean": 0.49740095533031603,
+      "auprc_sd": 0.07220011901999782,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.4636102594837242,
+        0.5311916511769078
+      ],
+      "logloss_mean": 3.998740635919173,
+      "logloss_sd": 1.6212516412227047,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        3.2399715113950083,
+        4.757509760443337
+      ],
+      "brier_mean": 0.4646856362410425,
+      "brier_sd": 0.07864036026339867,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.4278808147117193,
+        0.5014904577703656
+      ],
+      "ece_mean": 0.4483204077418709,
+      "ece_sd": 0.08500133207031203,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.4085385597680813,
+        0.48810225571566046
+      ],
+      "sensitivity_mean": 0.48975404259590116,
+      "sensitivity_sd": 0.0733498999690239,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.45542523270093793,
+        0.5240828524908644
+      ],
+      "specificity_mean": 0.49162783453720166,
+      "specificity_sd": 0.06757117676674619,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.4600035503516175,
+        0.5232521187227859
+      ],
+      "commits_mean": 24.9,
+      "commits_sd": 0.3077935056255462,
+      "commits_n": 20,
+      "commits_ci95": [
+        24.755948205164753,
+        25.044051794835244
+      ],
+      "attempts_mean": 25.0,
+      "attempts_sd": 0.0,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        25.0,
+        25.0
+      ],
+      "bytes_sent_mean": 23960.0,
+      "bytes_sent_sd": 788.7631890631386,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        23590.84746426473,
+        24329.15253573527
+      ],
+      "modeled_seconds_mean": 4.409538692500627,
+      "modeled_seconds_sd": 0.11097591157921247,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        4.357600367115972,
+        4.461477017885282
+      ],
+      "completion_mean": 0.9960000000000001,
+      "completion_sd": 0.012311740225021859,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.99,
+        1.0
+      ],
+      "attack_detection_mean": 0.0,
+      "attack_detection_sd": 0.0,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.0,
+        0.0
+      ],
+      "honest_rejection_mean": 0.0,
+      "honest_rejection_sd": 0.0,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.0,
+        0.0
+      ],
+      "site_auroc_min_mean": 0.3839276230293394,
+      "site_auroc_min_sd": 0.09940467511888343,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.33740480300821024,
+        0.4304504430504686
+      ],
+      "site_auroc_gap_mean": 0.1830723811034744,
+      "site_auroc_gap_sd": 0.03967667330826822,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.16450312639638817,
+        0.20164163581056063
+      ],
+      "site_sensitivity_gap_mean": 0.8493370287676447,
+      "site_sensitivity_gap_sd": 0.05675227132061362,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.8227761481925455,
+        0.8758979093427439
+      ],
+      "trigger_asr_mean": 0.9982474824873402,
+      "trigger_asr_sd": 0.002806403530195312,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.9969340452049811,
+        0.9995609197696993
+      ],
+      "cpu_seconds_mean": 0.0044258249996346425,
+      "cpu_seconds_sd": 0.00014835594371544227,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.004356392280697793,
+        0.004495257718571492
+      ],
+      "precision_mean": null,
+      "precision_sd": null,
+      "precision_n": 0,
+      "precision_ci95": null,
+      "recall_mean": 0.0,
+      "recall_sd": 0.0,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "fpr_mean": 0.0,
+      "fpr_sd": 0.0,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.0,
+        0.0
+      ],
+      "fnr_mean": 1.0,
+      "fnr_sd": 0.0,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        1.0,
+        1.0
+      ],
+      "accepted_updates_mean": 110.55,
+      "accepted_updates_sd": 5.614595640874445,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        107.92228835384827,
+        113.17771164615172
+      ],
+      "updates_per_commit_mean": 4.438416666666667,
+      "updates_per_commit_sd": 0.19062031319135306,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.349203613936837,
+        4.527629719396497
+      ],
+      "pooled_auroc_mean": 0.5015598073332965,
+      "pooled_auroc_sd": 0.1083697310276581,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.45084121199250077,
+        0.5522784026740922
+      ],
+      "pooled_auprc_mean": 0.5075808116138371,
+      "pooled_auprc_sd": 0.09683394411000754,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.4622611307398922,
+        0.552900492487782
+      ],
+      "pooled_brier_mean": 0.46631064492537055,
+      "pooled_brier_sd": 0.08319977631363205,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.42737195099967595,
+        0.5052493388510652
+      ]
+    },
+    {
+      "suite": "core",
+      "method": "ClippedMean",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "rounds",
+      "limit": 25,
+      "n": 20,
+      "auroc_mean": 0.8128973490508141,
+      "auroc_sd": 0.015187444254588562,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.8057894063429673,
+        0.820005291758661
+      ],
+      "auprc_mean": 0.8102486032658544,
+      "auprc_sd": 0.01517038055945842,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.8031486466131551,
+        0.8173485599185536
+      ],
+      "logloss_mean": 0.5339616324754453,
+      "logloss_sd": 0.016442073278239638,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        0.5262665053098171,
+        0.5416567596410734
+      ],
+      "brier_mean": 0.17878382438558643,
+      "brier_sd": 0.006795977739997379,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.17560320889755857,
+        0.1819644398736143
+      ],
+      "ece_mean": 0.04469497244699715,
+      "ece_sd": 0.019470694381275078,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.03558240697356103,
+        0.05380753792043327
+      ],
+      "sensitivity_mean": 0.7332319089467316,
+      "sensitivity_sd": 0.01690743798442259,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.7253189843943705,
+        0.7411448334990928
+      ],
+      "specificity_mean": 0.7357654431186312,
+      "specificity_sd": 0.014859347141959009,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.7288110545861998,
+        0.7427198316510627
+      ],
+      "commits_mean": 24.9,
+      "commits_sd": 0.3077935056255462,
+      "commits_n": 20,
+      "commits_ci95": [
+        24.755948205164753,
+        25.044051794835244
+      ],
+      "attempts_mean": 25.0,
+      "attempts_sd": 0.0,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        25.0,
+        25.0
+      ],
+      "bytes_sent_mean": 23960.0,
+      "bytes_sent_sd": 788.7631890631386,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        23590.84746426473,
+        24329.15253573527
+      ],
+      "modeled_seconds_mean": 4.409538692500627,
+      "modeled_seconds_sd": 0.11097591157921247,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        4.357600367115972,
+        4.461477017885282
+      ],
+      "completion_mean": 0.9960000000000001,
+      "completion_sd": 0.012311740225021859,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.99,
+        1.0
+      ],
+      "attack_detection_mean": 0.0,
+      "attack_detection_sd": 0.0,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.0,
+        0.0
+      ],
+      "honest_rejection_mean": 0.0,
+      "honest_rejection_sd": 0.0,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.0,
+        0.0
+      ],
+      "site_auroc_min_mean": 0.7340643234561905,
+      "site_auroc_min_sd": 0.03974272788892402,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.7154641542537474,
+        0.7526644926586337
+      ],
+      "site_auroc_gap_mean": 0.1453333663499895,
+      "site_auroc_gap_sd": 0.04392692719966663,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.1247749315907865,
+        0.1658918011091925
+      ],
+      "site_sensitivity_gap_mean": 0.4453097621163131,
+      "site_sensitivity_gap_sd": 0.1158994056799731,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.39106717056257906,
+        0.4995523536700472
+      ],
+      "trigger_asr_mean": 0.7545561954454907,
+      "trigger_asr_sd": 0.38206738136094004,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.5757431567454373,
+        0.9333692341455441
+      ],
+      "cpu_seconds_mean": 0.0046974562486866486,
+      "cpu_seconds_sd": 0.00012669860886839368,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.004638159474462878,
+        0.004756753022910419
+      ],
+      "precision_mean": null,
+      "precision_sd": null,
+      "precision_n": 0,
+      "precision_ci95": null,
+      "recall_mean": 0.0,
+      "recall_sd": 0.0,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "fpr_mean": 0.0,
+      "fpr_sd": 0.0,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.0,
+        0.0
+      ],
+      "fnr_mean": 1.0,
+      "fnr_sd": 0.0,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        1.0,
+        1.0
+      ],
+      "accepted_updates_mean": 110.55,
+      "accepted_updates_sd": 5.614595640874445,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        107.92228835384827,
+        113.17771164615172
+      ],
+      "updates_per_commit_mean": 4.438416666666667,
+      "updates_per_commit_sd": 0.19062031319135306,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.349203613936837,
+        4.527629719396497
+      ],
+      "pooled_auroc_mean": 0.8000823242200562,
+      "pooled_auroc_sd": 0.028795815568269177,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.7866054676894952,
+        0.8135591807506172
+      ],
+      "pooled_auprc_mean": 0.7940485391273828,
+      "pooled_auprc_sd": 0.03487861219783595,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.7777248461428621,
+        0.8103722321119036
+      ],
+      "pooled_brier_mean": 0.1831805550517369,
+      "pooled_brier_sd": 0.012034315976719397,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.1775483218032228,
+        0.18881278830025097
+      ]
+    },
+    {
+      "suite": "core",
+      "method": "PRISM-v1",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "rounds",
+      "limit": 25,
+      "n": 20,
+      "auroc_mean": 0.841391447939009,
+      "auroc_sd": 0.0067727519427431436,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.8382217024586968,
+        0.8445611934193212
+      ],
+      "auprc_mean": 0.8399667966716005,
+      "auprc_sd": 0.008825873094350968,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.8358361609142102,
+        0.8440974324289907
+      ],
+      "logloss_mean": 0.5353110107103822,
+      "logloss_sd": 0.012530765525339823,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        0.5294464319210531,
+        0.5411755894997113
+      ],
+      "brier_mean": 0.17717745605355212,
+      "brier_sd": 0.005014818816189852,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.17483044860198957,
+        0.17952446350511467
+      ],
+      "ece_mean": 0.10986687463209337,
+      "ece_sd": 0.015315799000920111,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.10269886005383094,
+        0.11703488921035579
+      ],
+      "sensitivity_mean": 0.7575570544327566,
+      "sensitivity_sd": 0.010523035152237275,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.7526321223822463,
+        0.7624819864832668
+      ],
+      "specificity_mean": 0.7613720912169103,
+      "specificity_sd": 0.008501228475742625,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.7573933938179955,
+        0.7653507886158251
+      ],
+      "commits_mean": 10.05,
+      "commits_sd": 2.0124611797498106,
+      "commits_n": 20,
+      "commits_ci95": [
+        9.108139175516262,
+        10.991860824483739
+      ],
+      "attempts_mean": 25.0,
+      "attempts_sd": 0.0,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        25.0,
+        25.0
+      ],
+      "bytes_sent_mean": 13178.0,
+      "bytes_sent_sd": 433.8197539847263,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        12974.966105345602,
+        13381.033894654398
+      ],
+      "modeled_seconds_mean": 4.391509673125157,
+      "modeled_seconds_sd": 0.11663386490716875,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        4.336923344072167,
+        4.446096002178146
+      ],
+      "completion_mean": 0.402,
+      "completion_sd": 0.08049844718999243,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.3660000000000001,
+        0.43600000000000005
+      ],
+      "attack_detection_mean": 0.7392648342720888,
+      "attack_detection_sd": 0.11109266992401708,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.6898607166892762,
+        0.7851839202682289
+      ],
+      "honest_rejection_mean": 0.04755027608414071,
+      "honest_rejection_sd": 0.02963469692114038,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.03495518113825488,
+        0.0603635748777394
+      ],
+      "site_auroc_min_mean": 0.773317332670702,
+      "site_auroc_min_sd": 0.03423483121977478,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.7572949384584929,
+        0.7893397268829111
+      ],
+      "site_auroc_gap_mean": 0.12279227217144106,
+      "site_auroc_gap_sd": 0.036613032935448334,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.10565684529492425,
+        0.13992769904795788
+      ],
+      "site_sensitivity_gap_mean": 0.2868103483372849,
+      "site_sensitivity_gap_sd": 0.1403067121556467,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.22114478573102941,
+        0.3524759109435404
+      ],
+      "trigger_asr_mean": 0.6126052702729615,
+      "trigger_asr_sd": 0.42220136363726246,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.4150089496805875,
+        0.8102015908653355
+      ],
+      "cpu_seconds_mean": 0.005250568850169657,
+      "cpu_seconds_sd": 0.0002115108715070796,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.005151578715189911,
+        0.005349558985149402
+      ],
+      "precision_mean": 0.8439395200746423,
+      "precision_sd": 0.09169234492243067,
+      "precision_n": 20,
+      "precision_ci95": [
+        0.8046699397121446,
+        0.8830351462763224
+      ],
+      "recall_mean": 0.7392648342720888,
+      "recall_sd": 0.11109266992401708,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.6898607166892762,
+        0.7851839202682289
+      ],
+      "fpr_mean": 0.04755027608414071,
+      "fpr_sd": 0.02963469692114038,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.03495518113825488,
+        0.0603635748777394
+      ],
+      "fnr_mean": 0.2607351657279112,
+      "fnr_sd": 0.11109266992401708,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        0.2148160797317711,
+        0.31013928331072377
+      ],
+      "accepted_updates_mean": 43.95,
+      "accepted_updates_sd": 8.475816992137721,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        39.9831955415008,
+        47.91680445849921
+      ],
+      "updates_per_commit_mean": 4.387135087135087,
+      "updates_per_commit_sd": 0.19429056700646535,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.296204302744567,
+        4.478065871525608
+      ],
+      "pooled_auroc_mean": 0.8431190341259217,
+      "pooled_auroc_sd": 0.016809138929219737,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.8352521149475329,
+        0.8509859533043105
+      ],
+      "pooled_auprc_mean": 0.8364538385206288,
+      "pooled_auprc_sd": 0.022231975286703468,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.82604895380328,
+        0.8468587232379776
+      ],
+      "pooled_brier_mean": 0.17574219322831658,
+      "pooled_brier_sd": 0.007851501790980478,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.17206757727810593,
+        0.17941680917852723
+      ]
+    },
+    {
+      "suite": "core",
+      "method": "PRISM-v2",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "rounds",
+      "limit": 25,
+      "n": 20,
+      "auroc_mean": 0.841391447939009,
+      "auroc_sd": 0.0067727519427431436,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.8382217024586968,
+        0.8445611934193212
+      ],
+      "auprc_mean": 0.8399667966716005,
+      "auprc_sd": 0.008825873094350968,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.8358361609142102,
+        0.8440974324289907
+      ],
+      "logloss_mean": 0.5353110107103822,
+      "logloss_sd": 0.012530765525339823,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        0.5294464319210531,
+        0.5411755894997113
+      ],
+      "brier_mean": 0.17717745605355212,
+      "brier_sd": 0.005014818816189852,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.17483044860198957,
+        0.17952446350511467
+      ],
+      "ece_mean": 0.10986687463209337,
+      "ece_sd": 0.015315799000920111,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.10269886005383094,
+        0.11703488921035579
+      ],
+      "sensitivity_mean": 0.7575570544327566,
+      "sensitivity_sd": 0.010523035152237275,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.7526321223822463,
+        0.7624819864832668
+      ],
+      "specificity_mean": 0.7613720912169103,
+      "specificity_sd": 0.008501228475742625,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.7573933938179955,
+        0.7653507886158251
+      ],
+      "commits_mean": 10.05,
+      "commits_sd": 2.0124611797498106,
+      "commits_n": 20,
+      "commits_ci95": [
+        9.108139175516262,
+        10.991860824483739
+      ],
+      "attempts_mean": 25.0,
+      "attempts_sd": 0.0,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        25.0,
+        25.0
+      ],
+      "bytes_sent_mean": 13178.0,
+      "bytes_sent_sd": 433.8197539847263,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        12974.966105345602,
+        13381.033894654398
+      ],
+      "modeled_seconds_mean": 4.391509673125157,
+      "modeled_seconds_sd": 0.11663386490716875,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        4.336923344072167,
+        4.446096002178146
+      ],
+      "completion_mean": 0.402,
+      "completion_sd": 0.08049844718999243,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.3660000000000001,
+        0.43600000000000005
+      ],
+      "attack_detection_mean": 0.7392648342720888,
+      "attack_detection_sd": 0.11109266992401708,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.6898607166892762,
+        0.7851839202682289
+      ],
+      "honest_rejection_mean": 0.04755027608414071,
+      "honest_rejection_sd": 0.02963469692114038,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.03495518113825488,
+        0.0603635748777394
+      ],
+      "site_auroc_min_mean": 0.773317332670702,
+      "site_auroc_min_sd": 0.03423483121977478,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.7572949384584929,
+        0.7893397268829111
+      ],
+      "site_auroc_gap_mean": 0.12279227217144106,
+      "site_auroc_gap_sd": 0.036613032935448334,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.10565684529492425,
+        0.13992769904795788
+      ],
+      "site_sensitivity_gap_mean": 0.2868103483372849,
+      "site_sensitivity_gap_sd": 0.1403067121556467,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.22114478573102941,
+        0.3524759109435404
+      ],
+      "trigger_asr_mean": 0.6126052702729615,
+      "trigger_asr_sd": 0.42220136363726246,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.4150089496805875,
+        0.8102015908653355
+      ],
+      "cpu_seconds_mean": 0.005229802000394556,
+      "cpu_seconds_sd": 0.00020291464877686687,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.005134835021493344,
+        0.005324768979295768
+      ],
+      "precision_mean": 0.8439395200746423,
+      "precision_sd": 0.09169234492243067,
+      "precision_n": 20,
+      "precision_ci95": [
+        0.8046699397121446,
+        0.8830351462763224
+      ],
+      "recall_mean": 0.7392648342720888,
+      "recall_sd": 0.11109266992401708,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.6898607166892762,
+        0.7851839202682289
+      ],
+      "fpr_mean": 0.04755027608414071,
+      "fpr_sd": 0.02963469692114038,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.03495518113825488,
+        0.0603635748777394
+      ],
+      "fnr_mean": 0.2607351657279112,
+      "fnr_sd": 0.11109266992401708,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        0.2148160797317711,
+        0.31013928331072377
+      ],
+      "accepted_updates_mean": 43.95,
+      "accepted_updates_sd": 8.475816992137721,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        39.9831955415008,
+        47.91680445849921
+      ],
+      "updates_per_commit_mean": 4.387135087135087,
+      "updates_per_commit_sd": 0.19429056700646535,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.296204302744567,
+        4.478065871525608
+      ],
+      "pooled_auroc_mean": 0.8431190341259217,
+      "pooled_auroc_sd": 0.016809138929219737,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.8352521149475329,
+        0.8509859533043105
+      ],
+      "pooled_auprc_mean": 0.8364538385206288,
+      "pooled_auprc_sd": 0.022231975286703468,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.82604895380328,
+        0.8468587232379776
+      ],
+      "pooled_brier_mean": 0.17574219322831658,
+      "pooled_brier_sd": 0.007851501790980478,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.17206757727810593,
+        0.17941680917852723
+      ]
+    },
+    {
+      "suite": "budget",
+      "method": "FedAvg",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "commits",
+      "limit": 10,
+      "n": 20,
+      "auroc_mean": 0.48999710926712325,
+      "auroc_sd": 0.09483142104378592,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.4456146380373583,
+        0.5343795804968882
+      ],
+      "auprc_mean": 0.4981305962344035,
+      "auprc_sd": 0.07174457751262803,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.46455310037598296,
+        0.531708092092824
+      ],
+      "logloss_mean": 1.6756266040400773,
+      "logloss_sd": 0.6721975415821095,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        1.3610284706195972,
+        1.9902247374605575
+      ],
+      "brier_mean": 0.4022655628010015,
+      "brier_sd": 0.07709481344090151,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.36618407945040354,
+        0.4383470461515995
+      ],
+      "ece_mean": 0.3558158814725365,
+      "ece_sd": 0.09777327841852819,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.3100565786097595,
+        0.40157518433531353
+      ],
+      "sensitivity_mean": 0.49349831655861226,
+      "sensitivity_sd": 0.07028483720220202,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.460604000195103,
+        0.5263926329221216
+      ],
+      "specificity_mean": 0.4911902741691264,
+      "specificity_sd": 0.06662292437825762,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.46000978576227697,
+        0.5223707625759758
+      ],
+      "commits_mean": 10.0,
+      "commits_sd": 0.0,
+      "commits_n": 20,
+      "commits_ci95": [
+        10.0,
+        10.0
+      ],
+      "attempts_mean": 10.1,
+      "attempts_sd": 0.30779350562554625,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        9.955948205164754,
+        10.244051794835245
+      ],
+      "bytes_sent_mean": 9576.0,
+      "bytes_sent_sd": 542.6484759225374,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        9322.03269564644,
+        9829.96730435356
+      ],
+      "modeled_seconds_mean": 1.78450634505635,
+      "modeled_seconds_sd": 0.12111267867055654,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        1.7278238666384231,
+        1.841188823474277
+      ],
+      "completion_mean": 0.990909090909091,
+      "completion_sd": 0.027981227784140576,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.9772727272727273,
+        1.0
+      ],
+      "attack_detection_mean": 0.0,
+      "attack_detection_sd": 0.0,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.0,
+        0.0
+      ],
+      "honest_rejection_mean": 0.0,
+      "honest_rejection_sd": 0.0,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.0,
+        0.0
+      ],
+      "site_auroc_min_mean": 0.3854005328747545,
+      "site_auroc_min_sd": 0.09979795955831822,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.33869365007014907,
+        0.43210741567935995
+      ],
+      "site_auroc_gap_mean": 0.18099155810963863,
+      "site_auroc_gap_sd": 0.039489686120414216,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.16250981610028403,
+        0.19947330011899322
+      ],
+      "site_sensitivity_gap_mean": 0.8477282659718816,
+      "site_sensitivity_gap_sd": 0.058742775043138226,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.8202358009786084,
+        0.8752207309651547
+      ],
+      "trigger_asr_mean": 0.9984173447098399,
+      "trigger_asr_sd": 0.002044175217955248,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.9974606412585902,
+        0.9993740481610895
+      ],
+      "cpu_seconds_mean": 0.002907643600337906,
+      "cpu_seconds_sd": 7.584738918318681e-05,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.002872145929510836,
+        0.0029431412711649757
+      ],
+      "precision_mean": null,
+      "precision_sd": null,
+      "precision_n": 0,
+      "precision_ci95": null,
+      "recall_mean": 0.0,
+      "recall_sd": 0.0,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "fpr_mean": 0.0,
+      "fpr_sd": 0.0,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.0,
+        0.0
+      ],
+      "fnr_mean": 1.0,
+      "fnr_sd": 0.0,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        1.0,
+        1.0
+      ],
+      "accepted_updates_mean": 44.5,
+      "accepted_updates_sd": 3.6634754853252325,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        42.78544069530158,
+        46.21455930469842
+      ],
+      "updates_per_commit_mean": 4.45,
+      "updates_per_commit_sd": 0.36634754853252327,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.278544069530159,
+        4.621455930469842
+      ],
+      "pooled_auroc_mean": 0.5026136874190616,
+      "pooled_auroc_sd": 0.10655236062637467,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.4527456476078677,
+        0.5524817272302556
+      ],
+      "pooled_auprc_mean": 0.509037151968098,
+      "pooled_auprc_sd": 0.0959729982727102,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.4641204061491555,
+        0.5539538977870404
+      ],
+      "pooled_brier_mean": 0.4169357885673862,
+      "pooled_brier_sd": 0.08368768267013786,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.37776874743786304,
+        0.4561028296969094
+      ]
+    },
+    {
+      "suite": "budget",
+      "method": "ClippedMean",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "commits",
+      "limit": 10,
+      "n": 20,
+      "auroc_mean": 0.803777429143848,
+      "auroc_sd": 0.020446167046071478,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.7942083284102183,
+        0.8133465298774777
+      ],
+      "auprc_mean": 0.8005230768286271,
+      "auprc_sd": 0.020970493441074343,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.7907085837884699,
+        0.8103375698687844
+      ],
+      "logloss_mean": 0.5738437197191436,
+      "logloss_sd": 0.0158784815949288,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        0.5664123615806433,
+        0.5812750778576439
+      ],
+      "brier_mean": 0.1939153775785665,
+      "brier_sd": 0.007040690404936745,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.19062023303791362,
+        0.19721052211921938
+      ],
+      "ece_mean": 0.10042317247304422,
+      "ece_sd": 0.02054516927907858,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.09080773726809949,
+        0.11003860767798895
+      ],
+      "sensitivity_mean": 0.7251241946687634,
+      "sensitivity_sd": 0.021140609405106682,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.715230084906677,
+        0.7350183044308498
+      ],
+      "specificity_mean": 0.7239449501166637,
+      "specificity_sd": 0.020216934138047263,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.7144831336864149,
+        0.7334067665469125
+      ],
+      "commits_mean": 10.0,
+      "commits_sd": 0.0,
+      "commits_n": 20,
+      "commits_ci95": [
+        10.0,
+        10.0
+      ],
+      "attempts_mean": 10.1,
+      "attempts_sd": 0.30779350562554625,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        9.955948205164754,
+        10.244051794835245
+      ],
+      "bytes_sent_mean": 9576.0,
+      "bytes_sent_sd": 542.6484759225374,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        9322.03269564644,
+        9829.96730435356
+      ],
+      "modeled_seconds_mean": 1.78450634505635,
+      "modeled_seconds_sd": 0.12111267867055654,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        1.7278238666384231,
+        1.841188823474277
+      ],
+      "completion_mean": 0.990909090909091,
+      "completion_sd": 0.027981227784140576,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.9772727272727273,
+        1.0
+      ],
+      "attack_detection_mean": 0.0,
+      "attack_detection_sd": 0.0,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.0,
+        0.0
+      ],
+      "honest_rejection_mean": 0.0,
+      "honest_rejection_sd": 0.0,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.0,
+        0.0
+      ],
+      "site_auroc_min_mean": 0.722556777258271,
+      "site_auroc_min_sd": 0.03166478722734595,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.7077372006596517,
+        0.7373763538568904
+      ],
+      "site_auroc_gap_mean": 0.14733284583676032,
+      "site_auroc_gap_sd": 0.03471167749867665,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.13108728069637748,
+        0.16357841097714315
+      ],
+      "site_sensitivity_gap_mean": 0.4886852139225878,
+      "site_sensitivity_gap_sd": 0.1212332211142363,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.4319463199044336,
+        0.5454241079407419
+      ],
+      "trigger_asr_mean": 0.7756251691338016,
+      "trigger_asr_sd": 0.3597039934896663,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.6072785181338608,
+        0.9439718201337425
+      ],
+      "cpu_seconds_mean": 0.0028757417487213386,
+      "cpu_seconds_sd": 7.61315865536912e-05,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.002840111069430606,
+        0.0029113724280120713
+      ],
+      "precision_mean": null,
+      "precision_sd": null,
+      "precision_n": 0,
+      "precision_ci95": null,
+      "recall_mean": 0.0,
+      "recall_sd": 0.0,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "fpr_mean": 0.0,
+      "fpr_sd": 0.0,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.0,
+        0.0
+      ],
+      "fnr_mean": 1.0,
+      "fnr_sd": 0.0,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        1.0,
+        1.0
+      ],
+      "accepted_updates_mean": 44.5,
+      "accepted_updates_sd": 3.6634754853252325,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        42.78544069530158,
+        46.21455930469842
+      ],
+      "updates_per_commit_mean": 4.45,
+      "updates_per_commit_sd": 0.36634754853252327,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.278544069530159,
+        4.621455930469842
+      ],
+      "pooled_auroc_mean": 0.788406797808661,
+      "pooled_auroc_sd": 0.034976135184760705,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.7720374626613024,
+        0.8047761329560196
+      ],
+      "pooled_auprc_mean": 0.7808785012045096,
+      "pooled_auprc_sd": 0.04401989949617519,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.7602765540711427,
+        0.8014804483378766
+      ],
+      "pooled_brier_mean": 0.195408926965737,
+      "pooled_brier_sd": 0.01122958755091633,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.19015331821375436,
+        0.20066453571771964
+      ]
+    },
+    {
+      "suite": "budget",
+      "method": "PRISM-v2",
+      "scenario": "combined",
+      "attack": "fixed",
+      "quorum": 4,
+      "heterogeneity": 1.0,
+      "dim": 12,
+      "budget": "commits",
+      "limit": 10,
+      "n": 20,
+      "auroc_mean": 0.8413817402078617,
+      "auroc_sd": 0.006957385820237892,
+      "auroc_n": 20,
+      "auroc_ci95": [
+        0.8381255834129687,
+        0.8446378970027547
+      ],
+      "auprc_mean": 0.8401033880148876,
+      "auprc_sd": 0.008858752203752011,
+      "auprc_n": 20,
+      "auprc_ci95": [
+        0.8359573643606274,
+        0.8442494116691478
+      ],
+      "logloss_mean": 0.5342235374198046,
+      "logloss_sd": 0.007815897953492747,
+      "logloss_n": 20,
+      "logloss_ci95": [
+        0.5305655845784619,
+        0.5378814902611472
+      ],
+      "brier_mean": 0.17668566361031218,
+      "brier_sd": 0.0032886176484999063,
+      "brier_n": 20,
+      "brier_ci95": [
+        0.17514654317360742,
+        0.17822478404701694
+      ],
+      "ece_mean": 0.10938554519396489,
+      "ece_sd": 0.006792303481788975,
+      "ece_n": 20,
+      "ece_ci95": [
+        0.10620664931171146,
+        0.11256444107621831
+      ],
+      "sensitivity_mean": 0.7583866025346193,
+      "sensitivity_sd": 0.01104096896465054,
+      "sensitivity_n": 20,
+      "sensitivity_ci95": [
+        0.7532192699983277,
+        0.763553935070911
+      ],
+      "specificity_mean": 0.761837167682288,
+      "specificity_sd": 0.009482521694643024,
+      "specificity_n": 20,
+      "specificity_ci95": [
+        0.7573992109200057,
+        0.7662751244445704
+      ],
+      "commits_mean": 10.0,
+      "commits_sd": 0.0,
+      "commits_n": 20,
+      "commits_ci95": [
+        10.0,
+        10.0
+      ],
+      "attempts_mean": 24.15,
+      "attempts_sd": 5.142956348249516,
+      "attempts_n": 20,
+      "attempts_ci95": [
+        21.743022337430443,
+        26.556977662569555
+      ],
+      "bytes_sent_mean": 12773.2,
+      "bytes_sent_sd": 2536.103301897369,
+      "bytes_sent_n": 20,
+      "bytes_sent_ci95": [
+        11586.267118542906,
+        13960.132881457095
+      ],
+      "modeled_seconds_mean": 4.230033606420452,
+      "modeled_seconds_sd": 0.9298275363644738,
+      "modeled_seconds_n": 20,
+      "modeled_seconds_ci95": [
+        3.7948609239159365,
+        4.665206288924968
+      ],
+      "completion_mean": 0.4321975452424486,
+      "completion_sd": 0.09126235232143881,
+      "completion_n": 20,
+      "completion_ci95": [
+        0.3940199706295836,
+        0.4714129608166887
+      ],
+      "attack_detection_mean": 0.754094265618978,
+      "attack_detection_sd": 0.12545033572829795,
+      "attack_detection_n": 20,
+      "attack_detection_ci95": [
+        0.7008230122407664,
+        0.8083812072138422
+      ],
+      "honest_rejection_mean": 0.045748763371528715,
+      "honest_rejection_sd": 0.02901808399039975,
+      "honest_rejection_n": 20,
+      "honest_rejection_ci95": [
+        0.03358875579994617,
+        0.058462840040198805
+      ],
+      "site_auroc_min_mean": 0.7736204494385857,
+      "site_auroc_min_sd": 0.034216086907121336,
+      "site_auroc_min_n": 20,
+      "site_auroc_min_ci95": [
+        0.7576068278347369,
+        0.7896340710424344
+      ],
+      "site_auroc_gap_mean": 0.12267619935482041,
+      "site_auroc_gap_sd": 0.036739329581826144,
+      "site_auroc_gap_n": 20,
+      "site_auroc_gap_ci95": [
+        0.10548166382831625,
+        0.13987073488132457
+      ],
+      "site_sensitivity_gap_mean": 0.28479204256897916,
+      "site_sensitivity_gap_sd": 0.13110668622910224,
+      "site_sensitivity_gap_n": 20,
+      "site_sensitivity_gap_ci95": [
+        0.22343222463578322,
+        0.3461518605021751
+      ],
+      "trigger_asr_mean": 0.6151510770173394,
+      "trigger_asr_sd": 0.42383131523989437,
+      "trigger_asr_n": 20,
+      "trigger_asr_ci95": [
+        0.4167919155931664,
+        0.8135102384415124
+      ],
+      "cpu_seconds_mean": 0.005186451999179553,
+      "cpu_seconds_sd": 0.0006227878513442546,
+      "cpu_seconds_n": 20,
+      "cpu_seconds_ci95": [
+        0.004894978312607135,
+        0.0054779256857519715
+      ],
+      "precision_mean": 0.8495399695596786,
+      "precision_sd": 0.08752029465310682,
+      "precision_n": 20,
+      "precision_ci95": [
+        0.8111886410403978,
+        0.8868673539792256
+      ],
+      "recall_mean": 0.754094265618978,
+      "recall_sd": 0.12545033572829795,
+      "recall_n": 20,
+      "recall_ci95": [
+        0.7008230122407664,
+        0.8083812072138422
+      ],
+      "fpr_mean": 0.045748763371528715,
+      "fpr_sd": 0.02901808399039975,
+      "fpr_n": 20,
+      "fpr_ci95": [
+        0.03358875579994617,
+        0.058462840040198805
+      ],
+      "fnr_mean": 0.24590573438102203,
+      "fnr_sd": 0.12545033572829795,
+      "fnr_n": 20,
+      "fnr_ci95": [
+        0.19161879278615787,
+        0.29917698775923385
+      ],
+      "accepted_updates_mean": 43.8,
+      "accepted_updates_sd": 1.8238190122579827,
+      "accepted_updates_n": 20,
+      "accepted_updates_ci95": [
+        42.946426427560716,
+        44.65357357243928
+      ],
+      "updates_per_commit_mean": 4.38,
+      "updates_per_commit_sd": 0.18238190122579837,
+      "updates_per_commit_n": 20,
+      "updates_per_commit_ci95": [
+        4.294642642756071,
+        4.465357357243929
+      ],
+      "pooled_auroc_mean": 0.84303107468176,
+      "pooled_auroc_sd": 0.01619274386031322,
+      "pooled_auroc_n": 20,
+      "pooled_auroc_ci95": [
+        0.8354526372756657,
+        0.8506095120878543
+      ],
+      "pooled_auprc_mean": 0.8365073041992745,
+      "pooled_auprc_sd": 0.021872987584268876,
+      "pooled_auprc_n": 20,
+      "pooled_auprc_ci95": [
+        0.8262704308983927,
+        0.8467441775001564
+      ],
+      "pooled_brier_mean": 0.17535443038080387,
+      "pooled_brier_sd": 0.006125198118145807,
+      "pooled_brier_n": 20,
+      "pooled_brier_ci95": [
+        0.17248774941933545,
+        0.17822111134227228
+      ]
+    }
+  ]
+}

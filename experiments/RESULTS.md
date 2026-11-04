@@ -1,47 +1,67 @@
-# Protocol and result interpretation
+# Protocol, uncertainty, and interpretation
 
-The matrix has 65 configurations × 20 seeds = 1,300 runs:
-12 core, 8 ablations, 3 matched no-attack controls, 12 additional-attack,
-6 quorum, 9 additional heterogeneity, 3 larger-dimension, 3 correlated-outage,
-and 9 budget configurations. Main dimension is 12; the larger variant uses 48.
-Heterogeneity multipliers are 0, 1 (core), 2 and 4; quorums are 3 through 8.
+The expanded matrix has 66 configurations × 20 seeds = 1,320 runs:
+12 core, 9 ablations, 3 matched no-attack controls, 12 additional-attack, 6 quorum,
+9 additional heterogeneity, 3 larger-dimension, 3 correlated-outage and 9 budget
+configurations. The new dynamic-quantization control contributes 20 runs. All numerical
+fields from the preceding 1,300 runs match, excluding machine-dependent process timings.
 
-All sites generate 400 records: 320 train and 80 form site-specific tests.
-A separate 2,400-record centered holdout is shared across the matched methods.
-No medical dataset is loaded. Data and network RNG streams are documented in code.
+## Round horizons and costs
 
-Quantization-only and no-clipping controls saturate each coordinate at ±0.20:
-the fixed quantizer cannot represent an arbitrary full-precision range.
-Screening requires four arrivals. Quorum 3 allows three screened survivors,
-but three arrivals are insufficient to invoke screening. The no-post-quorum
-ablation retains this four-arrival requirement.
+Fixed-horizon suites stop after 25 attempts. Budget suites instead allow up to 300
+attempts and stop at the assigned criterion: 10 commits, a 13,248-byte upper bound, or
+a 4.75-second modeled-time upper bound. They can exceed 25 attempts/commits. A baseline
+mean of 26.15 commits in the time-controlled suite is therefore consistent.
 
-The adaptive attack is a 17-point omniscient same-round finite search. It sees
-honest updates and the filter but never common-holdout labels. It largely evades
-screening without necessarily destroying clean ranking. It is not a worst-case attack.
-Backdoor ASR is measured on triggered common-holdout negatives at threshold 0.5.
-No-attack triggered controls are essential because the synthetic trigger itself often
-causes positive predictions. Untrained constant predictions at quorum 7/8 must not
-be interpreted as successful attack classification.
+The time model assumes parallel sites, 10 ms compute, and capped synthetic upload delay.
+Cryptographic time and real network latency are not measured. Serialization counts
+value payload only; the fixed 64-byte metadata allowance enters byte totals, not delay.
+The dynamic quantizer adds an 8-byte scale to serialization and bytes. Attempted
+bytes are charged even when the modeled deadline fails. Whole-round budgets leave slack.
 
-Equal budgets impose: 10 successful rounds (300-attempt cap), 13,248 modeled
-message bytes, or 4.75 modeled seconds. The latter assumes parallel computation,
-10 ms local compute and capped synthetic upload delay. CPU execution seconds are
-recorded separately. Neither is a hospital-network measurement.
+## Quantization and acceptance
 
-Bytes include attempted value payload plus 64 metadata bytes, including deadline failures.
-They omit key exchange, encryption/proofs, TLS/IP framing and retransmissions.
-Rates in the source are Mb/s, serialization converts bits to seconds.
-Budget checks include indivisible whole rounds, so different methods leave different slack.
+Fixed quantization saturates at ±0.20 even in fixed-quantizer no-clipping controls.
+DynamicQuant-only uses no L2 clipping or fixed-range saturation: scale=max(abs(delta)),
+signed 16-bit coordinate rounding, and one float64 scale. The zero vector remains zero.
+It isolates compression from range restriction under the declared byte model.
 
-AUROC averages tied prediction ranks. AUPRC is grouped-threshold average precision.
-ECE uses ten equal-width probability bins. Site gaps are max-minus-min within a run.
-Screening rejection rates condition on received vectors; quorum failure alone is
-not called detection. Calibration and subgroup values are descriptive synthetic metrics.
-All summaries use seed-level means and sample standard deviations; no result is
-presented as a clinical finding or preregistered confirmatory comparison.
+Screening requires at least four arrivals. The q=3–8 sweep changes the post-screen
+survivor threshold while keeping that arrival requirement fixed. This is an experimental
+convention, not a Byzantine theorem. No rejected vector is restored.
 
-The SQLite helper uses WAL and FULL synchronous transactions. Abrupt subprocess
-exit before commit exposes no new checkpoint; exit after commit preserves it.
-This tests a local database boundary, not power-failure durability, cryptographic
-authentication, distributed consensus, DP accounting, or full training recovery.
+## Metrics and intervals
+
+Source-site compromise provides synthetic ground truth; a positive prediction is rejection.
+TP/FP count rejected compromised/honest-origin vectors, while FN/TN count retained
+compromised/honest-origin vectors before quorum acceptance. Quorum abort is not detection.
+Precision=TP/(TP+FP), recall=TP/(TP+FN), FPR=FP/(FP+TN), FNR=FN/(TP+FN).
+Undefined precision remains NaN in raw CSV and null in summaries.
+
+Accepted-update counts include only site vectors actually used in committed global rounds.
+updates_per_commit is a within-run ratio; summary means average these seed-level ratios.
+Equal global commits do not equate accepted site-update counts or resource costs.
+
+Uncertainty uses independent matched seeds. Rates use 10,000 percentile bootstrap
+resamples with a fixed seed. Other reported scalar means and paired AUROC/ASR changes
+use two-sided 95% Student-t intervals. These exploratory comparisons are unadjusted for
+multiplicity; no hospital/patient-population confidence claim follows.
+
+Backdoor changes subtract the matched no-attack triggered control within seed before
+averaging; they are not differences of rounded displayed means. PRISM-v2's change
+is about 0.33 percentage points with an interval spanning zero, not a general defense proof.
+
+## Site and population evidence
+
+Each generated site supplies 320 training and 80 test records. A separate centered
+2,400-record holdout is shared across policies. The pooled hospital mixture concatenates
+the eight 80-record test subsets. These test populations differ in case mix and size.
+site_metrics_v4.csv retains the eight-site dependence inside each seed. Figure S1
+shows per-site distributions, rather than treating all site/seed values as independent.
+
+## Remaining limits
+
+Adaptive screening evasion, strong heterogeneity, and costly quorum aborts remain
+observed weaknesses. No approved clinical data, formal DP accountant, audited secure
+aggregation, measured hospital WAN traffic, or integrated private/distributed recovery
+is supplied. SQLite tests concern a separate local transaction boundary only.

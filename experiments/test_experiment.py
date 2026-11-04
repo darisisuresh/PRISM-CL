@@ -26,7 +26,10 @@ def test_quantization_error_bound():
 
 def test_identical_seed_is_deterministic():
  a=run(Config(seed=3,limit=3));b=run(Config(seed=3,limit=3))
- a.pop('cpu_seconds');b.pop('cpu_seconds');assert a==b
+ a.pop('cpu_seconds');b.pop('cpu_seconds')
+ for k in a:
+  if isinstance(a[k],float) and np.isnan(a[k]) and np.isnan(b[k]):continue
+  assert a[k]==b[k],k
 
 def test_byte_budget_never_exceeded():
  r=run(Config(budget='bytes',limit=1000))
@@ -71,3 +74,26 @@ def test_committed_output_is_immutable(tmp_path):
  assert l.commit(0,[1.5]) is False
  with pytest.raises(ValueError):l.commit(0,[9.])
  assert l.recover(0)==[1.5]
+
+def test_dynamic_quantizer_preserves_large_range():
+ from experiment import dynamic_quantize
+ a=np.array([-.9,0.,1.7])
+ b=dynamic_quantize(a)
+ assert b.max()>.2 and b.min()<-.2
+ assert np.max(np.abs(a-b))<=np.max(np.abs(a))/32767/2+1e-15
+ assert np.array_equal(dynamic_quantize(np.zeros(3)),np.zeros(3))
+
+def test_confusion_metrics_have_declared_denominators():
+ from experiment import detection_metrics
+ m=detection_metrics(3,2,7,8)
+ assert m==dict(precision=.6,recall=.3,fpr=.2,fnr=.7)
+ assert np.isnan(detection_metrics(0,0,0,10)['precision'])
+
+def test_accepted_update_accounting():
+ r=run(Config(method='FedAvg',scenario='nominal',limit=3))
+ assert r['accepted_updates']==24 and r['updates_per_commit']==8
+
+def test_time_budget_overrides_default_attempt_horizon():
+ r=run(Config(method='FedAvg',budget='time',limit=4.75))
+ assert r['attempts']>25 and r['attempts']<=300
+ assert r['modeled_seconds']<=4.75

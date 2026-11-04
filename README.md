@@ -1,7 +1,7 @@
 # PRISM-CL
 
 ![Visibility](https://img.shields.io/badge/visibility-private-important)
-![Python](https://img.shields.io/badge/python-3.14-blue)
+![Python](https://img.shields.io/badge/python-3.14.7-blue)
 ![Data](https://img.shields.io/badge/data-synthetic_only-blue)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
@@ -9,13 +9,13 @@ Private reproducibility companion for a proposed federated clinical-learning arc
 The artifact evaluates a **clear-update synthetic prototype**. Patient records, manuscripts,
 review conversations, and raw integrity reports are excluded.
 
-The completed study contains **1,300 runs**, **65 configurations**, and **20 matched seeds**.
+The completed study contains **1,320 runs**, **66 configurations**, and **20 matched seeds**.
 It includes fixed and additional poisoning attacks, component ablations, quorum and
 heterogeneity sweeps, correlated outages, and equal-resource controls.
 
 ## Architecture
 
-![Architecture and trust boundaries](figures/architecture_v3.png)
+![Architecture and trust boundaries](figures/architecture_v4.png)
 
 Solid blue boxes identify simulator functions. Dashed boxes and connections identify
 proposed services or unimplemented integrations. The SQLite ledger is tested separately;
@@ -41,7 +41,7 @@ confidentiality, or production network performance.
 
 ## Install and verify
 
-Tested with Python 3.14. From the repository root:
+Tested with Python 3.14.7. From the repository root:
 
     python -m venv .venv
     source .venv/bin/activate
@@ -58,6 +58,7 @@ by machine and are excluded from numerical comparisons.
 To regenerate explicitly, from experiments/:
 
     OPENBLAS_NUM_THREADS=1 python experiment.py
+    python report_results.py
 
 Regeneration changes CPU fields and can invalidate packaged hashes. For figures, from
 the repository root:
@@ -65,7 +66,7 @@ the repository root:
     python figures/draw_architecture.py
     python figures/make_figures.py
 
-The architecture is the corrected v3 drawing. The other figure script regenerates the
+The architecture is the corrected v4 drawing. The other figure script regenerates the
 round workflow and quorum plot. No manuscript-rendering tools are required.
 
 ## Artifact map
@@ -73,12 +74,15 @@ round workflow and quorum plot. No manuscript-rendering tools are required.
 | Location | Contents |
 |---|---|
 | experiments/experiment.py | Data/event generator, policies, attacks, metrics, and matrix |
-| experiments/results_v2.csv | All 1,300 seed-level results |
-| experiments/summary_v2.json | All 65 configuration summaries |
+| experiments/results_v4.csv | All 1,320 seed-level results |
+| experiments/summary_v4.json | All 66 configuration summaries |
 | experiments/verify_artifact.py | File integrity and independent numerical verification |
 | experiments/recovery.py | Auxiliary local SQLite checkpoint/replay prototype |
-| experiments/test_experiment.py | 14 metric, budget, screening, and recovery tests |
+| experiments/test_experiment.py | 18 metric, budget, screening, and recovery tests |
+| experiments/results_v2.csv and baseline_v2.py | Frozen preceding 1,300-run numerical evidence |
 | experiments/legacy_* | Earlier 180-run experiment, kept separate |
+| experiments/site_metrics_v4.csv | All 10,560 site-level outcomes |
+| experiments/report_results.py | Raw-data-derived Tables II–VI and site distributions |
 | experiments/RESULTS.md | Protocol details and interpretation boundaries |
 | figures/ | Corrected architecture, workflow, quorum plot, and drawing sources |
 | evidence/validation_summary.json | Sanitized validation status and limitations |
@@ -86,12 +90,18 @@ round workflow and quorum plot. No manuscript-rendering tools are required.
 
 ## Validation
 
-- 14 artifact tests passed.
-- All 1,300 numerical runs reproduced within tolerance; CPU timing excluded.
+- 18 artifact tests passed.
+- All 1,320 numerical runs reproduced in a fresh Python 3.14.7 environment; CPU timing excluded.
 - AEGIS source tests: 284 passed.
-- Final manuscript scan: low overall risk; 18 of 18 references validated.
+- Final manuscript scan: low overall risk; 17 references validated by AEGIS.
+- The remaining rate-limited DOI was verified independently through Crossref; all 18 have verification evidence.
 - Plagiarism matching remains inconclusive without an independent comparison corpus.
 - Automated writing signals do not prove authorship.
+
+The v4 revision adds an unclipped dynamic quantization control, complete screening metrics,
+accepted-update counts, and resource/rate confidence intervals. The original 1,300 numerical
+records remain unchanged except process timings. Fixed-horizon suites use 25 attempts;
+budget suites instead use their stopping criterion and a 300-attempt cap.
 
 The evidence summary contains aggregate statuses only. The manuscript and raw AEGIS
 outputs remain outside this repository.

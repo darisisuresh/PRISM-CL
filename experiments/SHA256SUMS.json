@@ -1,13 +1,22 @@
 {
-  "RESULTS.md": "29f2f4d8af9ccd8f506f1869831a1dc5483d1a649e3102ee131d6e5aa7c4b7c1",
+  "RESULTS.md": "8e9ca8ac6899edbbb72dd95e6d3be25f53e9b472058b9ea95761d29f661f3018",
+  "baseline_v2.py": "87d08a5d4ce9b66d38588099123eaccd1001228304d3e0818e1fbcf940c739ed",
   "environment.json": "aea9ac61b90981bd85aff9a7b75d3476dff8c5fb286059498af0d34312feb54e",
-  "experiment.py": "87d08a5d4ce9b66d38588099123eaccd1001228304d3e0818e1fbcf940c739ed",
+  "environment_v4.json": "8ca7d4fd662c4d4ae6231aac6c362d9b22540a9c7a125ceac22793c62406764e",
+  "experiment.py": "507354fcf580fa7e86147299f13ec8c4a373e85128ed37c049b041f538bf2974",
   "legacy_results.csv": "d539d253716b518544668c5e401866dd0895ffc4e3a332ffadfdb6fad1bef320",
   "legacy_run.py": "e6225582747a2147f2ec6a6f1f8473e50feaa02e26fcadd2d04dce3b81ae9e64",
+  "paper_tables_v4.csv": "8d931d19d690f85bab756aee00f9433ab9f39d13979485528a72f41127a4aeef",
   "recovery.py": "a4463acb5544590b5f9a6353d3233ce30d18edd06267ab3c587116e8db5fdf7d",
-  "requirements.txt": "dd587ffe28f66c660e83ea1555f8346048dd9687895f42f07c3d1b677babe9c9",
+  "report_results.py": "5e295f0dd9876e82ce1888c23e219739cf2ab9dff682682eaa24d00619e0ddf2",
+  "reporting_v4.json": "f48a7fb177ec99eecf83972d19be0e4529e5fb2750772dccc927545061df9248",
+  "requirements-lock.txt": "0a1202a9ceb2820fe98620b2540e94c0d38faf40d68e7aa08201a83b1e1c04e0",
+  "requirements.txt": "0a1202a9ceb2820fe98620b2540e94c0d38faf40d68e7aa08201a83b1e1c04e0",
   "results_v2.csv": "835a65ffec38df214e5d88b8247e5cef5c72ac1fb79dbaddc4202e111e110563",
+  "results_v4.csv": "74bf355d1c585bf3800ef7bcf24b6a857b988bda518c48c4dd1fdc80335f76da",
+  "site_metrics_v4.csv": "3c1597fd46fae8ee944692a50c358702fe383660c5f4c464c6db8b4bbd6e73e4",
   "summary_v2.json": "6b718cca47b6d023f01307e3f0dafc388711a47a31656b6c436a457d7a2698af",
-  "test_experiment.py": "9fbc968a6f22de902d125f69ab1e9027eb9421576169eaa62405000db7cb0ccf",
-  "verify_artifact.py": "a65d67cdb03f2fabe2081a0046c0e22ed5d7cc2d94b7b80b94ec3a2f43b35872"
+  "summary_v4.json": "a930b065a20fa2593a944b0ecb1c9cf514963366d91ee7d29be5dac40f18bcd8",
+  "test_experiment.py": "38c3e65a900e4b6df2628cf72a6566ab111e728386032bf6ddd02e04f8c92828",
+  "verify_artifact.py": "14e03111deb00a189a93e45943d67b07afb055c3fbd91ac1b4de265513a1d825"
 }

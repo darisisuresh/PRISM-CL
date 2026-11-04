@@ -22,3 +22,5 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/ci.yml
+!/.python-version
+!/experiments/requirements-lock.txt
