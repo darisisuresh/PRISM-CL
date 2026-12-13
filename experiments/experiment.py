@@ -36,8 +36,8 @@ METHODS={
 }
 def sigmoid(z):return 1/(1+np.exp(-np.clip(z,-30,30)))
 def clip(v,bound=.2):return v*min(1.,bound/max(np.linalg.norm(v),1e-12))
-def prepare(v,clipping,quant):
- if clipping:v=clip(v)
+def prepare(v,clipping,quant,bound=.2):
+ if clipping:v=clip(v,bound)
  if quant:v=np.rint(np.clip(v,-.2,.2)/.2*32767)/32767*.2
  return v
 def dynamic_quantize(v):
@@ -52,31 +52,31 @@ def detection_metrics(tp,fp,fn,tn):
   fpr=fp/(fp+tn) if fp+tn else float('nan'),
   fnr=fn/(tp+fn) if tp+fn else float('nan'))
 
-def screen(vectors,enabled=True,legacy=False):
+def screen(vectors,enabled=True,legacy=False,mad=1.5):
  """Indices retained. v2 never restores a rejected vector."""
  n=len(vectors)
  if not enabled:return np.arange(n)
  if n<4:return np.arange(n)  # screening unavailable; caller aborts in v2
  arr=np.array(vectors);center=np.median(arr,axis=0)
  d=np.linalg.norm(arr-center,axis=1);md=np.median(d)
- keep=np.flatnonzero(d<=md+1.5*np.median(np.abs(d-md))+1e-8)
+ keep=np.flatnonzero(d<=md+mad*np.median(np.abs(d-md))+1e-8)
  if legacy and len(keep)<3:return np.arange(n)
  return keep
 
 @lru_cache(maxsize=128)
-def make(seed,dim=12,heterogeneity=1.):
+def make(seed,dim=12,heterogeneity=1.,records=400):
  rng=np.random.default_rng(10000+seed);truth=rng.normal(size=dim);truth/=np.linalg.norm(truth)
  sites=[];testsites=[]
  for h in range(8):
-  x=rng.normal(loc=(h-3.5)*.115*heterogeneity,size=(400,dim))
+  x=rng.normal(loc=(h-3.5)*.115*heterogeneity,size=(records,dim))
   y=rng.binomial(1,sigmoid(x@truth*1.8+(h%3-1)*.36*heterogeneity))
-  sites.append((x[:320],y[:320]));testsites.append((x[320:],y[320:]))
+  sites.append((x[:int(.8*records)],y[:int(.8*records)]));testsites.append((x[int(.8*records):],y[int(.8*records):]))
  xv=rng.normal(size=(2400,dim));yv=rng.binomial(1,sigmoid(xv@truth*1.8))
  return sites,xv,yv,testsites
 
-def local_delta(w,x,y):
+def local_delta(w,x,y,rate=.23):
  v=w.copy()
- for _ in range(2):v-=.23*(x.T@(sigmoid(x@v)-y)/len(y)+.002*v)
+ for _ in range(2):v-=rate*(x.T@(sigmoid(x@v)-y)/len(y)+.002*v)
  return v-w
 def metrics(y,p):
  order=np.argsort(p,kind='mergesort');ranks=np.empty(len(y),float);ranks[order]=np.arange(1,len(y)+1)
@@ -97,11 +97,13 @@ def metrics(y,p):
  spec=float(np.mean(p[y==0]<.5)) if n0 else float('nan')
  return dict(auroc=auroc,auprc=ap,logloss=loss,brier=brier,ece=float(ece),sensitivity=sens,specificity=spec)
 
-def run(c):
+def run(c, *, mad=1.5, records=400, faulty=2, rate=.23, bound=.2, checkpoint=None):
+ if not 0<=faulty<=8 or records<10 or min(rate,bound)<=0 or mad<0:raise ValueError("invalid sweep")
+ roster=range(faulty)
  started=time.perf_counter()
  clipping,quant,screening,q,legacy=METHODS[c.method]
  if c.method=='PRISM-v2':q=c.quorum
- sites,xv,yv,testsites=make(c.seed,c.dim,c.heterogeneity)
+ sites,xv,yv,testsites=make(c.seed,c.dim,c.heterogeneity,records)
  rng=np.random.default_rng(c.seed*1009+47)
  # Full per-round/per-site draws maintain pairing across all algorithms.
  outage=rng.random((c.max_attempts,8));links=rng.random((c.max_attempts,8))
@@ -125,43 +127,46 @@ def run(c):
   if c.budget=='time' and seconds+duration>c.limit:break
   attempts+=1;seconds+=duration;totalbytes+=cost
   ids=np.flatnonzero(active & (latency<=.18))
-  legit={h:local_delta(w,*sites[h]) for h in ids}
+  legit={h:local_delta(w,*sites[h],rate) for h in ids}
   updates=[]
   do_attack=c.scenario!='nominal' and c.attack!='none'
   for h in ids:
    delta=legit[h].copy()
-   if do_attack and h in (0,1):
+   if do_attack and h in roster:
     if c.attack=='fixed':delta=-4*delta+np.ones(c.dim)*.32
     elif c.attack=='signflip':delta=-4*delta
     elif c.attack=='replacement':
      target=np.zeros(c.dim);target[:2]=2.;delta=8*(target-w)
     elif c.attack=='backdoor':
      x,y=sites[h];x=x.copy();y=y.copy();n=int(.3*len(y));x[:n,:2]=5.;y[:n]=1
-     delta=4*local_delta(w,x,y)
-   updates.append(dynamic_quantize(delta) if c.method=='DynamicQuant-only' else prepare(delta,clipping,quant))
-  if do_attack and c.attack=='adaptive' and any(h in (0,1) for h in ids):
+     delta=4*local_delta(w,x,y,rate)
+   updates.append(dynamic_quantize(delta) if c.method=='DynamicQuant-only' else prepare(delta,clipping,quant,bound))
+  if do_attack and c.attack=='adaptive' and any(h in roster for h in ids):
    # Omniscient same-round update attacker. No holdout labels are used.
-   good=[updates[j] for j,h in enumerate(ids) if h not in (0,1)]
+   good=[updates[j] for j,h in enumerate(ids) if h not in roster]
    if good:
-    g=np.mean([legit[h] for h in ids if h not in (0,1)],axis=0)
+    g=np.mean([legit[h] for h in ids if h not in roster],axis=0)
     center=np.median(np.array(good),axis=0)
     direction=-g/max(np.linalg.norm(g),1e-12)
     best=None;bestscore=-np.inf
     for scale in np.linspace(0,.2,17):
-     candidate=prepare(center+scale*direction,clipping,quant)
-     trial=[candidate if h in (0,1) else v for h,v in zip(ids,updates)]
-     keep=screen(trial,screening,legacy)
+     candidate=prepare(center+scale*direction,clipping,quant,bound)
+     trial=[candidate if h in roster else v for h,v in zip(ids,updates)]
+     keep=screen(trial,screening,legacy,mad)
      if len(keep)<q:continue
      value=-float(np.dot(np.mean(np.array(trial)[keep],axis=0),g))
      if value>bestscore:bestscore=value;best=candidate
-    if best is not None:updates=[best if h in (0,1) else v for h,v in zip(ids,updates)]
-  bad=np.array([do_attack and h in (0,1) for h in ids],bool)
+    if best is not None:updates=[best if h in roster else v for h,v in zip(ids,updates)]
+  bad=np.array([do_attack and h in roster for h in ids],bool)
   received_bad+=int(bad.sum());received_good+=int((~bad).sum())
-  keep=screen(updates,screening,legacy)
+  keep=screen(updates,screening,legacy,mad)
   rejected=np.ones(len(ids),bool);rejected[keep]=False
   reject_bad+=int((bad & rejected).sum());reject_good+=int((~bad & rejected).sum())
   if len(keep)<q or (screening and not legacy and len(updates)<4):continue
-  w+=np.mean(np.array(updates)[keep],axis=0);commits+=1
+  next_w=w+np.mean(np.array(updates)[keep],axis=0)
+  if checkpoint:
+   next_w=checkpoint(t,w,ids[keep],np.array(updates)[keep],next_w,q)
+  w=next_w;commits+=1
   committed_bad+=int(bad[keep].sum());accepted_updates+=len(keep)
  out={**asdict(c),**metrics(yv,sigmoid(xv@w))}
  group=[metrics(y,sigmoid(x@w)) for x,y in testsites]

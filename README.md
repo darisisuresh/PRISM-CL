@@ -48,7 +48,7 @@ Tested with Python 3.14.7. From the repository root:
     python -m pip install -r requirements.txt
     python scripts/check_privacy.py
     cd experiments
-    python -m pytest -q test_experiment.py
+    python -m pytest -q test_experiment.py test_review.py
     OPENBLAS_NUM_THREADS=1 python verify_artifact.py
 
 Verify the untouched checkout **before** regenerating results. The verifier checks file
@@ -90,11 +90,9 @@ round workflow and quorum plot. No manuscript-rendering tools are required.
 
 ## Validation
 
-- 18 artifact tests passed.
+- 23 artifact tests passed.
 - All 1,320 numerical runs reproduced in a fresh Python 3.14.7 environment; CPU timing excluded.
-- AEGIS source tests: 284 passed.
-- Final manuscript scan: low overall risk; 17 references validated by AEGIS.
-- The remaining rate-limited DOI was verified independently through Crossref; all 18 have verification evidence.
+- AEGIS 3.6.0 passed 331 source tests. The final scan rated overall risk low and verified all 18 references. The citation network flagged publication-year concentration.
 - Plagiarism matching remains inconclusive without an independent comparison corpus.
 - Automated writing signals do not prove authorship.
 
@@ -131,3 +129,11 @@ measured hospital WAN experiment, or integrated private recovery is supplied.
 ## License
 
 Proprietary; all rights reserved. See [LICENSE](LICENSE).
+
+## ICAUC 460 supplementary regression
+
+In experiments/, run `python review.py` to regenerate review.csv (14 settings × 20 seeds including the default). The fixed attack and stressed links are held constant. The MAD sweep crosses two shifts. Other parameters vary individually. Clipping changes leave the quantizer range fixed. Sample size changes also change the random sequence used to generate later sites and the holdout. Each of 201 committed models across 20 additional default runs was reopened from SQLite before training continued. Reopening a local database does not simulate a coordinator crash.
+
+The exploratory quorum choice minimizes the mean of capped log loss and failure fraction on seeds 0–9. On seeds 10–19 the score was 0.408 for q=3 and 0.571 for q=4. This retrospective comparison omits privacy and adversary costs.
+
+Run `python transport.py` with OpenSSL available. TLS 1.3 in-memory records measured 110 and 182 bytes, or 220 and 364 with a duplicate write. Handshake, network headers and packet loss are excluded.

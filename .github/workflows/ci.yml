@@ -16,9 +16,13 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python scripts/check_privacy.py
-      - run: python -m pytest -q test_experiment.py
+      - run: python -m pytest -q test_experiment.py test_review.py
         working-directory: experiments
       - run: OPENBLAS_NUM_THREADS=1 python verify_artifact.py
         working-directory: experiments
       - run: python report_results.py
+        working-directory: experiments
+      - run: OPENBLAS_NUM_THREADS=1 python review.py && git diff --exit-code -- review.csv
+        working-directory: experiments
+      - run: python transport.py
         working-directory: experiments

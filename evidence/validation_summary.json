@@ -4,26 +4,30 @@
     "runs": 1320,
     "configurations": 66,
     "seeds_per_configuration": 20,
-    "tests_passed": 18,
+    "tests_passed": 23,
     "python_version": "3.14.7",
     "numeric_verification": "All 1320 rows reproduced in a fresh environment; process timings excluded. Original 1300 numerical rows preserved.",
-    "site_rows": 10560
+    "site_rows": 10560,
+    "supplementary_rows": 280,
+    "reloaded_models": 201,
+    "encrypted_record_bytes": [
+      110,
+      182
+    ]
   },
   "integrity": {
     "tool": "AEGIS Integrity",
-    "version": "3.3.2",
-    "source_commit": "dc2d2f6ab5b2db0d9adeeb4d994c3d290007a059",
-    "source_tests_passed": 284,
-    "completed_utc": "2026-11-04T03:17:53.830905+00:00",
+    "version": "3.6.0",
+    "source_commit": "1387310c10291ab546eee3ff179ea3cde38e33e7",
+    "source_tests_passed": 331,
     "overall_risk": "LOW",
     "citation_verification": {
       "total_references": 18,
       "references_with_identifier": 18,
-      "references_verified": 17,
-      "verification_coverage": 0.944,
+      "references_verified": 18,
+      "verification_coverage": 1.0,
       "verdict_counts": {
-        "VALID": 17,
-        "UNAVAILABLE": 1
+        "VALID": 18
       },
       "flagged_count": 0,
       "citation_integrity_score": 1.0,
@@ -60,7 +64,7 @@
         "reason": "no comparison corpus loaded: only self-reuse and illustration-credit checks were meaningful"
       },
       "watermark": {
-        "status": "disabled",
+        "status": "completed",
         "reason": null
       },
       "citation_network": {
@@ -91,14 +95,8 @@
     "limitations": [
       "Writing signals cannot prove authorship.",
       "Plagiarism matching is inconclusive without an independent corpus.",
-      "No clinical validation, formal DP, audited secure aggregation, measured hospital WAN performance or integrated private recovery is established."
-    ],
-    "independent_reference_verification": {
-      "reference": 8,
-      "doi": "10.2196/88390",
-      "source": "Crossref polite-pool API",
-      "status": "VERIFIED",
-      "reason": "The final AEGIS lookup was rate-limited; this independent retry succeeded."
-    }
+      "No clinical validation, formal DP, audited secure aggregation, measured hospital WAN performance or integrated private recovery is established.",
+      "72% of references are from 2026. No prior works supplied for self-reuse assessment."
+    ]
   }
 }
