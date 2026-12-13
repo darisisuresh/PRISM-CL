@@ -43,8 +43,8 @@ arrow(.90,1.54,.90,1.34)
 arrow(2.56,1.54,2.56,1.34,True)
 box(.20,.62,3.06,.25,'P: model registry / signed publication',font=7.0)
 arrow(1.73,1.00,1.73,.88,True)
-texts.append(ax.text(.10,.29,'Solid blue I: simulator. Dashed P: proposed.',fontsize=6.7,va='center'))
-texts.append(ax.text(.10,.13,'I*: SQLite ledger tested separately; not on training path.',fontsize=6.7,va='center'))
+texts.append(ax.text(.10,.29,'Solid boxes (I) show simulator functions.',fontsize=6.7,va='center'))
+texts.append(ax.text(.10,.13,'Dashed boxes (P) show proposed services.',fontsize=6.7,va='center'))
 # Geometric validation in rendered coordinates: every node label fits its box,
 # and text labels do not overlap one another.
 fig.canvas.draw();renderer=fig.canvas.get_renderer()

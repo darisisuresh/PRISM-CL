@@ -1,11 +1,11 @@
 # PRISM-CL
 
-![Visibility](https://img.shields.io/badge/visibility-private-important)
+![Visibility](https://img.shields.io/badge/visibility-public-blue)
 ![Python](https://img.shields.io/badge/python-3.14.7-blue)
 ![Data](https://img.shields.io/badge/data-synthetic_only-blue)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
-Private reproducibility companion for a proposed federated clinical-learning architecture.
+Public reproducibility companion for a proposed federated clinical-learning architecture.
 The artifact evaluates a **clear-update synthetic prototype**. Patient records, manuscripts,
 review conversations, and raw integrity reports are excluded.
 
@@ -17,9 +17,9 @@ heterogeneity sweeps, correlated outages, and equal-resource controls.
 
 ![Architecture and trust boundaries](figures/architecture_v4.png)
 
-Solid blue boxes identify simulator functions. Dashed boxes and connections identify
-proposed services or unimplemented integrations. The SQLite ledger is tested separately;
-it is not integrated into the training path.
+Solid boxes identify simulator functions. Dashed boxes identify proposed services.
+Supplementary runs reload local SQLite checkpoints during training. Distributed
+recovery remains untested.
 
 ## Main results
 
@@ -106,8 +106,7 @@ outputs remain outside this repository.
 
 ## Access and limitations
 
-This repository is private. GitHub Pages is disabled; no research website is published.
-Access is controlled through the owner's GitHub repository settings.
+The repository is publicly readable. The proprietary terms in LICENSE still apply.
 
 No approved clinical dataset, formal DP accountant, audited secure-aggregation stack,
 measured hospital WAN experiment, or integrated private recovery is supplied.
@@ -118,7 +117,7 @@ measured hospital WAN experiment, or integrated private recovery is supplied.
       author = {Darisi, Suresh kumar},
       title = {PRISM-CL: Synthetic Federated Learning Reproducibility Evidence},
       year = {2026},
-      howpublished = {Private research artifact},
+      howpublished = {Research artifact},
       url = {https://github.com/darisisuresh/PRISM-CL}
     }
 

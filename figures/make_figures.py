@@ -21,7 +21,7 @@ steps=[
  (2.99,.36,'I: local learning and upload',True),
  (2.34,.42,'I: admission / clip / quantize\nScreening: ≥4 arrivals; ≥q survive',True),
  (1.69,.40,'P: private verification\nPersist disclosure status',False),
- (1.03,.40,'P: checkpoint / ledger commit',False),
+ (1.03,.40,'P: distributed checkpoint',False),
  (.43,.38,'I: in-memory model update\nP: signed model publication',True)]
 for y,h,text,kind in steps:node(.08,y,2.17,h,text,kind,7.0)
 for a,b in zip(steps,steps[1:]):arrow((1.165,a[0]),(1.165,b[0]+b[1]))
@@ -33,7 +33,7 @@ node(2.62,.88,.79,.65,'P: restart\nRead last\ncheckpoint',font=6.5)
 arrow((2.27,1.23),(2.60,1.23))
 ax.text(2.44,1.39,'Crash',ha='center',fontsize=6.3)
 ax.text(.1,.21,'I: simulator functions. P: proposed services.',fontsize=6.6)
-ax.text(.1,.06,'Dashed arrows: integration not executed; SQLite tests are separate.',fontsize=6.0)
+ax.text(.1,.06,'Local SQLite reloads were tested during training.',fontsize=6.0)
 fig.canvas.draw();renderer=fig.canvas.get_renderer()
 for patch,text in nodes:
  bounds=patch.get_window_extent(renderer);tb=text.get_window_extent(renderer)

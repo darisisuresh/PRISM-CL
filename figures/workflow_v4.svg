@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-03T22:08:03.813664</dc:date>
+    <dc:date>2026-12-12T22:56:02.514564</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 5.04 14.4 5.04 15.12
 L 5.04 39.6 
 Q 5.04 40.32 5.76 40.32 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 5.76 82.08 
@@ -53,7 +53,7 @@ Q 5.04 56.16 5.04 56.88
 L 5.04 81.36 
 Q 5.04 82.08 5.76 82.08 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 5.76 123.84 
@@ -66,7 +66,7 @@ Q 5.04 96.48 5.04 97.2
 L 5.04 123.12 
 Q 5.04 123.84 5.76 123.84 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #eeeeee; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #eeeeee; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 5.76 170.64 
@@ -79,7 +79,7 @@ Q 5.04 138.96 5.04 139.68
 L 5.04 169.92 
 Q 5.04 170.64 5.76 170.64 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #eeeeee; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #eeeeee; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 5.76 217.44 
@@ -92,7 +92,7 @@ Q 5.04 187.2 5.04 187.92
 L 5.04 216.72 
 Q 5.04 217.44 5.76 217.44 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 5.76 264.96 
@@ -105,7 +105,7 @@ Q 5.04 234.72 5.04 235.44
 L 5.04 264.24 
 Q 5.04 264.96 5.76 264.96 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 5.76 308.16 
@@ -118,7 +118,7 @@ Q 5.04 279.36 5.04 280.08
 L 5.04 307.44 
 Q 5.04 308.16 5.76 308.16 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #eeeeee; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #eeeeee; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 191.52 40.32 
@@ -131,7 +131,7 @@ Q 190.8 14.4 190.8 15.12
 L 190.8 39.6 
 Q 190.8 40.32 191.52 40.32 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 191.52 82.08 
@@ -144,7 +144,7 @@ Q 190.8 56.16 190.8 56.88
 L 190.8 81.36 
 Q 190.8 82.08 191.52 82.08 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 191.52 170.64 
@@ -157,7 +157,7 @@ Q 190.8 138.96 190.8 139.68
 L 190.8 169.92 
 Q 190.8 170.64 191.52 170.64 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 191.52 217.44 
@@ -170,7 +170,7 @@ Q 190.8 187.2 190.8 187.92
 L 190.8 216.72 
 Q 190.8 217.44 191.52 217.44 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 188.64 275.76 
@@ -183,7 +183,7 @@ Q 187.92 227.52 187.92 228.24
 L 187.92 275.04 
 Q 187.92 275.76 188.64 275.76 
 z
-" clip-path="url(#pbe9c440ea2)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p77072e5aba)" style="fill: #ffffff; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="83.88" y="29.178633" transform="rotate(-0 83.88 29.178633)">P: identity / schema / consent</text>
@@ -203,7 +203,7 @@ z
     <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(41.719766 208.33959)">Persist disclosure status</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="83.88" y="251.658633" transform="rotate(-0 83.88 251.658633)">P: checkpoint / ledger commit</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="83.88" y="251.658633" transform="rotate(-0 83.88 251.658633)">P: distributed checkpoint</text>
    </g>
    <g id="text_7">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(36.022969 291.377676)">I: in-memory model update</text>
@@ -348,12 +348,12 @@ L 181.425267 251.28
     <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="323.28" transform="rotate(-0 7.2 323.28)">I: simulator functions. P: proposed services.</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="334.08" transform="rotate(-0 7.2 334.08)">Dashed arrows: integration not executed; SQLite tests are separate.</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="334.08" transform="rotate(-0 7.2 334.08)">Local SQLite reloads were tested during training.</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pbe9c440ea2">
+  <clipPath id="p77072e5aba">
    <rect x="0" y="0" width="250.272" height="338.4"/>
   </clipPath>
  </defs>
